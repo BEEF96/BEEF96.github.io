@@ -45,7 +45,7 @@
     if (item.change === 'new') return 'NEW';
     if (item.change === 'up') return '▲ ' + Math.abs(item.delta || 0);
     if (item.change === 'down') return '▼ ' + Math.abs(item.delta || 0);
-    return '—';
+    return '';
   }
 
   function changeBadge(item) {
