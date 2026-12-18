@@ -243,7 +243,15 @@
       var m = /^#item-(\d+)$/.exec(location.hash || '');
       if (m) {
         var r = parseInt(m[1], 10);
-        if (r >= 1 && r <= 10) { state.openRank = r; setOpen(r, false); }
+        if (r >= 1 && r <= 10) {
+          state.openRank = r;
+          setOpen(r, false);
+          // 앱·공유 링크로 #item-N에 바로 들어오면 해당 순위가 보이게 맞춘다
+          var target = document.getElementById('item-' + r);
+          if (target) {
+            window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 70, behavior: 'auto' });
+          }
+        }
       }
     }
 
