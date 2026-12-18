@@ -1,0 +1,547 @@
+{
+  "updated_at": "2026-12-18T12:25:49+09:00",
+  "updated_at_kst": "2026-12-18 12:25",
+  "date_label": "2026년 12월 18일 금요일",
+  "weekday": "금",
+  "has_previous": false,
+  "source": "Google Trends KR",
+  "source_url": "https://trends.google.com/trending/rss?geo=KR",
+  "method": "Google Trends KR 급상승 검색어 RSS + Google News RSS",
+  "site_url": "https://beef96.github.io/trends/",
+  "data_url": "https://beef96.github.io/trends/data/trends.json",
+  "item_count": 10,
+  "items": [
+    {
+      "rank": 1,
+      "title": "빅테크",
+      "keyword": "빅테크",
+      "summary": "중국 빅테크 3사가 삼성전자·SK하이닉스에 메모리 장기계약 물량 축소를 요청하고 있다는 보도가 나왔습니다.",
+      "source": "구글 트렌드",
+      "sources": [
+        "구글 트렌드",
+        "뉴스 4건"
+      ],
+      "url": "https://www.google.com/search?q=%EB%B9%85%ED%85%8C%ED%81%AC&hl=ko",
+      "badge": "",
+      "change": null,
+      "delta": 0,
+      "prev_rank": null,
+      "traffic": "1000+",
+      "traffic_label": "1,000+",
+      "category": "IT",
+      "news_count": 4,
+      "news": [
+        {
+          "title": "\"中 빅테크, 삼성·SK 메모리 장기계약 물량 축소 추진\"",
+          "source": "연합뉴스",
+          "url": "https://www.yna.co.kr/view/AKR20261218040800009",
+          "published_at": null
+        },
+        {
+          "title": "中빅테크 3사, 삼성전자·SK하이닉스에 메모리 구매 축소 요구",
+          "source": "KPI뉴스",
+          "url": "https://www.kpinews.kr/newsView/1065557901888237",
+          "published_at": null
+        },
+        {
+          "title": "“중국 추격에 낸드 플래시 시장 이미 끝났다고?”…절반만 진실인 이유 [반도체 플러스]",
+          "source": "매일경제",
+          "url": "https://www.mk.co.kr/news/business/12237044",
+          "published_at": null
+        },
+        {
+          "title": "中 빅테크 3사, 삼성·SK하이닉스에 메모리 반도체 주문 축소 추진",
+          "source": "뉴스핌",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8wVldkMENzV2FLaFQwbjVaTWFVcWtWSXZBaWZRN0ZfamdjVDJUc0JjUzZSSTZ3VWJCQ0pxeFpZOFRWQ3VKWnF2b1NyemFZNmFXc2xWZGRiS3ZxcjFN?oc=5",
+          "published_at": "2026-12-18T11:08:00+09:00"
+        }
+      ],
+      "links": {
+        "google": "https://www.google.com/search?q=%EB%B9%85%ED%85%8C%ED%81%AC&hl=ko",
+        "naver": "https://search.naver.com/search.naver?query=%EB%B9%85%ED%85%8C%ED%81%AC",
+        "news": "https://news.google.com/search?q=%EB%B9%85%ED%85%8C%ED%81%AC&hl=ko&gl=KR&ceid=KR:ko",
+        "x": "https://x.com/search?q=%EB%B9%85%ED%85%8C%ED%81%AC&src=typed_query&f=live"
+      },
+      "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcT9S_WmBhoBj4BibEq114n0j0ROfeWf_9YLMpMNu6-p2bNioAJUKwm5fB2ViLg",
+      "image_source": "연합뉴스",
+      "first_seen": "2026-12-18T12:25:49+09:00"
+    },
+    {
+      "rank": 2,
+      "title": "자산",
+      "keyword": "자산",
+      "summary": "올해 전 세계 가상자산 도난 규모가 역대 최대를 기록했고, 86%가 북한 소행이라는 분석이 나왔습니다.",
+      "source": "구글 트렌드",
+      "sources": [
+        "구글 트렌드",
+        "뉴스 3건"
+      ],
+      "url": "https://www.google.com/search?q=%EC%9E%90%EC%82%B0&hl=ko",
+      "badge": "",
+      "change": null,
+      "delta": 0,
+      "prev_rank": null,
+      "traffic": "200+",
+      "traffic_label": "200+",
+      "category": "경제",
+      "news_count": 3,
+      "news": [
+        {
+          "title": "“올해 가상화폐 100억달러 털려…86%가 북한 소행”",
+          "source": "동아일보",
+          "url": "https://www.donga.com/news/Inter/article/all/20261218/135223460/1",
+          "published_at": null
+        },
+        {
+          "title": "올해 세계 가상자산 도난 규모 역대 최대, 86%가 北 연루",
+          "source": "파이낸셜뉴스",
+          "url": "https://www.fnnews.com/news/202612180837070515",
+          "published_at": null
+        },
+        {
+          "title": "北 해커, 올해 코인 80억 달러 훔쳤다…전 세계 탈취액도 2배 이상 급증",
+          "source": "뉴스1",
+          "url": "https://www.news1.kr/finance/blockchain-fintech/6391118",
+          "published_at": null
+        }
+      ],
+      "links": {
+        "google": "https://www.google.com/search?q=%EC%9E%90%EC%82%B0&hl=ko",
+        "naver": "https://search.naver.com/search.naver?query=%EC%9E%90%EC%82%B0",
+        "news": "https://news.google.com/search?q=%EC%9E%90%EC%82%B0&hl=ko&gl=KR&ceid=KR:ko",
+        "x": "https://x.com/search?q=%EC%9E%90%EC%82%B0&src=typed_query&f=live"
+      },
+      "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRC6nQWpV7-vQsnP1bqFuegEI_qX2FPUAiHwipmsrEvhBMu9NlQH05xMJ10kRU",
+      "image_source": "동아일보",
+      "first_seen": "2026-12-18T12:25:49+09:00"
+    },
+    {
+      "rank": 3,
+      "title": "화순군",
+      "keyword": "화순군",
+      "summary": "호남권 고속도로 건설계획에 화순 노선이 반영되고, 농어촌기본소득 국비 지원을 촉구하는 목소리가 이어지고 있습니다.",
+      "source": "구글 트렌드",
+      "sources": [
+        "구글 트렌드",
+        "뉴스 4건"
+      ],
+      "url": "https://www.google.com/search?q=%ED%99%94%EC%88%9C%EA%B5%B0&hl=ko",
+      "badge": "",
+      "change": null,
+      "delta": 0,
+      "prev_rank": null,
+      "traffic": "100+",
+      "traffic_label": "100+",
+      "category": "지역",
+      "news_count": 4,
+      "news": [
+        {
+          "title": "합천군민 내년부터 1년에 40만원씩 기본소득…군의회, 예산 의결",
+          "source": "연합뉴스",
+          "url": "https://www.yna.co.kr/view/AKR20261217133500052",
+          "published_at": null
+        },
+        {
+          "title": "봉화군, 농어촌 기본소득 성공 위해 지역농협과 업무협약",
+          "source": "브릿지경제",
+          "url": "https://www.viva100.com/article/20261218500253",
+          "published_at": null
+        },
+        {
+          "title": "농어촌 기본소득 확대에 기초단체 살림은 ‘휘청’",
+          "source": "KBS 뉴스",
+          "url": "https://news.kbs.co.kr/news/view.do?ncd=8741776",
+          "published_at": null
+        },
+        {
+          "title": "화순군, 고속도로 3개 노선 총사업비 7조8167억원 규모 건설계획 반영",
+          "source": "폴리뉴스 Polinews",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1PV201U1JIVlQxNHRGeENKUl9BODF2NHpqeWx4akRtYkI0dG5lNlRFdUZXSEtMUC04Wkd4LVhsVTNlUFFKTU52Qm9HZ2xPTkNUMHZvN2xzVjJWbXNxa1JtM0I1T0c0d1B1ZXp3Y1FR?oc=5",
+          "published_at": "2026-12-18T12:12:37+09:00"
+        }
+      ],
+      "links": {
+        "google": "https://www.google.com/search?q=%ED%99%94%EC%88%9C%EA%B5%B0&hl=ko",
+        "naver": "https://search.naver.com/search.naver?query=%ED%99%94%EC%88%9C%EA%B5%B0",
+        "news": "https://news.google.com/search?q=%ED%99%94%EC%88%9C%EA%B5%B0&hl=ko&gl=KR&ceid=KR:ko",
+        "x": "https://x.com/search?q=%ED%99%94%EC%88%9C%EA%B5%B0&src=typed_query&f=live"
+      },
+      "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQpP7F7kScraG6QXOW80QiE7drH2lQjSoq4jOkJ5dQP3GssJkf6DqdS615yhKc",
+      "image_source": "연합뉴스",
+      "first_seen": "2026-12-18T12:25:49+09:00"
+    },
+    {
+      "rank": 4,
+      "title": "이동진",
+      "keyword": "이동진",
+      "summary": "이동진 평론가가 고른 '2026년 최고의 한국영화·외국영화 10' 목록이 공개돼 화제입니다.",
+      "source": "구글 트렌드",
+      "sources": [
+        "구글 트렌드",
+        "뉴스 4건"
+      ],
+      "url": "https://www.google.com/search?q=%EC%9D%B4%EB%8F%99%EC%A7%84&hl=ko",
+      "badge": "",
+      "change": null,
+      "delta": 0,
+      "prev_rank": null,
+      "traffic": "100+",
+      "traffic_label": "100+",
+      "category": "연예",
+      "news_count": 4,
+      "news": [
+        {
+          "title": "이동진 평론가가 고른 '2026 최고의 한국영화' 10",
+          "source": "에스콰이어 코리아",
+          "url": "https://www.esquirekorea.co.kr/article/1914992",
+          "published_at": null
+        },
+        {
+          "title": "이동진 2026 외국 영화 BEST 10…'두 검사'→'오디세이' 순위?",
+          "source": "톱스타뉴스",
+          "url": "https://www.topstarnews.net/news/articleView.html?idxno=16300034",
+          "published_at": null
+        },
+        {
+          "title": "[씨네T] 이동진 평론가, 2026 한국 영화 BEST 10",
+          "source": "톱스타뉴스",
+          "url": "https://www.topstarnews.net/news/articleView.html?idxno=16301395",
+          "published_at": null
+        },
+        {
+          "title": "이동진, 아이유 뮤비 출연 후일담…\"민망 또 민망\"",
+          "source": "톱스타뉴스",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE45U3hkUU1qc0NSOGZ1SldTbnFrQVZicDlaNk5Ra3FJbm1VTW5JWXBEZXdLdmt5QWY4YjhhSm1JdmR3M3NzQnI4N0dBajJXakQxSmZEUGVlM2Q5RjlubGZQWXNoUDR2bW1UN3VoNDVIUFBxQQ?oc=5",
+          "published_at": "2026-12-17T16:32:51+09:00"
+        }
+      ],
+      "links": {
+        "google": "https://www.google.com/search?q=%EC%9D%B4%EB%8F%99%EC%A7%84&hl=ko",
+        "naver": "https://search.naver.com/search.naver?query=%EC%9D%B4%EB%8F%99%EC%A7%84",
+        "news": "https://news.google.com/search?q=%EC%9D%B4%EB%8F%99%EC%A7%84&hl=ko&gl=KR&ceid=KR:ko",
+        "x": "https://x.com/search?q=%EC%9D%B4%EB%8F%99%EC%A7%84&src=typed_query&f=live"
+      },
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1g-_wM8UyF3qyYz7GMQmz5vu_KXbKfiRZqc3MIXKakbeFHa7oFkbR2NOTvA4",
+      "image_source": "에스콰이어 코리아",
+      "first_seen": "2026-12-18T12:25:49+09:00"
+    },
+    {
+      "rank": 5,
+      "title": "래미안원베일리",
+      "keyword": "래미안원베일리",
+      "summary": "강남 아파트 매물이 쏟아지며 원베일리 매물 비중이 35%까지 늘었다는 보도 등 집값 변동 소식이 이어지고 있습니다.",
+      "source": "구글 트렌드",
+      "sources": [
+        "구글 트렌드",
+        "뉴스 4건"
+      ],
+      "url": "https://www.google.com/search?q=%EB%9E%98%EB%AF%B8%EC%95%88%EC%9B%90%EB%B2%A0%EC%9D%BC%EB%A6%AC&hl=ko",
+      "badge": "",
+      "change": null,
+      "delta": 0,
+      "prev_rank": null,
+      "traffic": "200+",
+      "traffic_label": "200+",
+      "category": "부동산",
+      "news_count": 4,
+      "news": [
+        {
+          "title": "강남서 들린 비명소리…아리팍 8.6억 뚝, 원베일리 35% 매물로 쌓였다",
+          "source": "매일경제",
+          "url": "https://www.mk.co.kr/news/realestate/12237394",
+          "published_at": null
+        },
+        {
+          "title": "압구정 36억·반포 22억 '뚝'…강남 분위기 심상치 않다 [시장톡]",
+          "source": "한국경제",
+          "url": "https://www.hankyung.com/article/2026121631496",
+          "published_at": null
+        },
+        {
+          "title": "강남발 집값 하락, 어디까지 이어질까",
+          "source": "톱클래스",
+          "url": "http://topclass.chosun.com/news/articleView.html?idxno=37208",
+          "published_at": null
+        },
+        {
+          "title": "래미안원베일리 매물 35% 쌓여…아크로리버파크 8.6억 하락",
+          "source": "재경일보",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9HODUwYmNCY2dyNUd4MTdmY1FxV1VCX1FkdHhTd052RmhQdHl3OXRLc2k2SDF5TGxTeWJDamFLcThleHNLM1dYYktJOA?oc=5",
+          "published_at": "2026-12-18T11:20:54+09:00"
+        }
+      ],
+      "links": {
+        "google": "https://www.google.com/search?q=%EB%9E%98%EB%AF%B8%EC%95%88%EC%9B%90%EB%B2%A0%EC%9D%BC%EB%A6%AC&hl=ko",
+        "naver": "https://search.naver.com/search.naver?query=%EB%9E%98%EB%AF%B8%EC%95%88%EC%9B%90%EB%B2%A0%EC%9D%BC%EB%A6%AC",
+        "news": "https://news.google.com/search?q=%EB%9E%98%EB%AF%B8%EC%95%88%EC%9B%90%EB%B2%A0%EC%9D%BC%EB%A6%AC&hl=ko&gl=KR&ceid=KR:ko",
+        "x": "https://x.com/search?q=%EB%9E%98%EB%AF%B8%EC%95%88%EC%9B%90%EB%B2%A0%EC%9D%BC%EB%A6%AC&src=typed_query&f=live"
+      },
+      "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRIG9rDguibT6j-WYjaJ807vnnSlZUuCxIwmGyZ6ckP2HIryVg8pfSbD5DYPtg",
+      "image_source": "매일경제",
+      "first_seen": "2026-12-18T12:25:49+09:00"
+    },
+    {
+      "rank": 6,
+      "title": "병무청",
+      "keyword": "병무청",
+      "summary": "2027년 병역판정검사 일자와 장소를 본인이 직접 선택할 수 있게 바뀌어 신청 안내가 주목받고 있습니다.",
+      "source": "구글 트렌드",
+      "sources": [
+        "구글 트렌드",
+        "뉴스 4건"
+      ],
+      "url": "https://www.google.com/search?q=%EB%B3%91%EB%AC%B4%EC%B2%AD&hl=ko",
+      "badge": "",
+      "change": null,
+      "delta": 0,
+      "prev_rank": null,
+      "traffic": "1000+",
+      "traffic_label": "1,000+",
+      "category": "사회",
+      "news_count": 4,
+      "news": [
+        {
+          "title": "2027 병역판정검사 일자·장소를 직접 선택할 수 있습니다! - 전체 | 카드/한컷 | 멀티미디어",
+          "source": "대한민국 정책브리핑",
+          "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148978189",
+          "published_at": null
+        },
+        {
+          "title": "제주 입영판정검사 연 2회→3회…검사장 선택 폭도 확대",
+          "source": "연합뉴스",
+          "url": "https://www.yna.co.kr/view/AKR20261218045100056",
+          "published_at": null
+        },
+        {
+          "title": "제주 입영판정검사 내년부터 연 3회·22일로 확대",
+          "source": "한라일보",
+          "url": "https://app.ihalla.com/article.php?aid=1797554990794145073",
+          "published_at": null
+        },
+        {
+          "title": "병무청, 감사원 자체감사활동 심사서 최고등급 'A' 달성",
+          "source": "머니투데이",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4yM2g0QVA5WF9RY1ppMG8wRXlJV291T0VkNU1nMGZYQ0xJbGpiWDZzNTVkWER1cnlrM1ozYjlSVFNQS0V2b2g0LVRxM3ZraXJQakJnUkZSRXpJZWNFWmJCbjNaMENaQVQyLXc1N9IBckFVX3lxTFB3LTRnMW92MXlsZG9zQkRIU2dBSmFiOWwtSFR5LVdPSXRKQ2tzT3ptUzV1UEZoTDI4bG1BU3pEMHpqOGlKNkQwUXQzRkFVMHlGaURHdWdmdmw0Q2hrS0ZpejBQZ2JRRk5iV2RpSkt5TkY2Zw?oc=5",
+          "published_at": "2026-12-17T22:43:39+09:00"
+        }
+      ],
+      "links": {
+        "google": "https://www.google.com/search?q=%EB%B3%91%EB%AC%B4%EC%B2%AD&hl=ko",
+        "naver": "https://search.naver.com/search.naver?query=%EB%B3%91%EB%AC%B4%EC%B2%AD",
+        "news": "https://news.google.com/search?q=%EB%B3%91%EB%AC%B4%EC%B2%AD&hl=ko&gl=KR&ceid=KR:ko",
+        "x": "https://x.com/search?q=%EB%B3%91%EB%AC%B4%EC%B2%AD&src=typed_query&f=live"
+      },
+      "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTz73iMLSBWkmkCJ6Z0mqUskKN-UjUg2Gq1T3DrN0vssjryXVNko1_OjsWHzGM",
+      "image_source": "대한민국 정책브리핑",
+      "first_seen": "2026-12-18T12:25:49+09:00"
+    },
+    {
+      "rank": 7,
+      "title": "오늘의운세",
+      "keyword": "오늘의운세",
+      "summary": "12월 18일 금요일 띠별·별자리 운세 기사가 쏟아지며 매일 아침 검색량이 늘고 있습니다.",
+      "source": "구글 트렌드",
+      "sources": [
+        "구글 트렌드",
+        "뉴스 4건"
+      ],
+      "url": "https://www.google.com/search?q=%EC%98%A4%EB%8A%98%EC%9D%98%EC%9A%B4%EC%84%B8&hl=ko",
+      "badge": "",
+      "change": null,
+      "delta": 0,
+      "prev_rank": null,
+      "traffic": "2000+",
+      "traffic_label": "2,000+",
+      "category": "생활",
+      "news_count": 4,
+      "news": [
+        {
+          "title": "[김나인의 주말의 운세] 12월 18일(금)~12월 20일(일)(오늘의 띠별 운세, 생년월일 운세)",
+          "source": "경인일보",
+          "url": "https://www.kyeongin.com/article/1776988",
+          "published_at": null
+        },
+        {
+          "title": "[오늘의 운세] 2026년 12월 18일 별자리 운세",
+          "source": "이데일리",
+          "url": "https://www.edaily.co.kr/News/Read?newsId=01374326645679832&mediaCodeNo=257",
+          "published_at": null
+        },
+        {
+          "title": "김원상의 오늘의 운세 12월 18일(음력 11월 10일)",
+          "source": "제민일보",
+          "url": "https://www.jemin.com/news/articleView.html?idxno=852523",
+          "published_at": null
+        },
+        {
+          "title": "오늘의운세 12월18일 띠별운세",
+          "source": "bnt뉴스",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4xdGprYnpfM25DREZ4UkxlOE5QWC1ZQ0NoT1NCZEJ4NHNoMnJzREdsMi0wWVRwMFVReU9mcmpqcTZFQTBCQnM4eVBTTjRqOFJKZmRseEVoWS1hT0dwOWV0bmFJdWg?oc=5",
+          "published_at": "2026-12-17T23:00:46+09:00"
+        }
+      ],
+      "links": {
+        "google": "https://www.google.com/search?q=%EC%98%A4%EB%8A%98%EC%9D%98%EC%9A%B4%EC%84%B8&hl=ko",
+        "naver": "https://search.naver.com/search.naver?query=%EC%98%A4%EB%8A%98%EC%9D%98%EC%9A%B4%EC%84%B8",
+        "news": "https://news.google.com/search?q=%EC%98%A4%EB%8A%98%EC%9D%98%EC%9A%B4%EC%84%B8&hl=ko&gl=KR&ceid=KR:ko",
+        "x": "https://x.com/search?q=%EC%98%A4%EB%8A%98%EC%9D%98%EC%9A%B4%EC%84%B8&src=typed_query&f=live"
+      },
+      "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSEdaDVAygwZ99w7_5gZVCYalQXBa5pdOvHwqs-HpDryUAExt1R0zk-sHWX3LA",
+      "image_source": "경인일보",
+      "first_seen": "2026-12-18T12:25:49+09:00"
+    },
+    {
+      "rank": 8,
+      "title": "쵸비",
+      "keyword": "쵸비",
+      "summary": "프로게이머 '쵸비' 정지훈이 '2026 LCK 어워드' 올해의 선수로 뽑혔습니다.",
+      "source": "구글 트렌드",
+      "sources": [
+        "구글 트렌드",
+        "뉴스 4건"
+      ],
+      "url": "https://www.google.com/search?q=%EC%B5%B8%EB%B9%84&hl=ko",
+      "badge": "",
+      "change": null,
+      "delta": 0,
+      "prev_rank": null,
+      "traffic": "500+",
+      "traffic_label": "500+",
+      "category": "스포츠",
+      "news_count": 4,
+      "news": [
+        {
+          "title": "'2026 LCK 어워드' 현장",
+          "source": "연합뉴스",
+          "url": "https://www.yna.co.kr/view/PYH20261216214600017",
+          "published_at": null
+        },
+        {
+          "title": "’쵸비’ 정지훈, LCK 올해의 선수…젠지 4개 포지션 휩쓸어",
+          "source": "연합뉴스TV",
+          "url": "https://www.yonhapnewstv.co.kr/news/AKR20261217085113VWz",
+          "published_at": null
+        },
+        {
+          "title": "[Oh!쎈 롤챔스] ‘케리아’ 류민석, 최고의 서포터 자리 지켜낸 6년…“내년엔 더 좋은 경기력으로”",
+          "source": "미주중앙일보",
+          "url": "https://www.koreadaily.com/article/20261216205225990",
+          "published_at": null
+        },
+        {
+          "title": "‘쵸비’ 정지훈 첫 LCK 올해의 선수…젠지 4개 부문 석권",
+          "source": "재경일보",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9XNy1NekxWY3d3RDNIV09HS0g0X1F5c0lWV1BRMGE1Q1VIdENOZjd2U25SNVVzUklvYXBNMkdDY1daSVlNS0tURWtBVQ?oc=5",
+          "published_at": "2026-12-18T11:01:05+09:00"
+        }
+      ],
+      "links": {
+        "google": "https://www.google.com/search?q=%EC%B5%B8%EB%B9%84&hl=ko",
+        "naver": "https://search.naver.com/search.naver?query=%EC%B5%B8%EB%B9%84",
+        "news": "https://news.google.com/search?q=%EC%B5%B8%EB%B9%84&hl=ko&gl=KR&ceid=KR:ko",
+        "x": "https://x.com/search?q=%EC%B5%B8%EB%B9%84&src=typed_query&f=live"
+      },
+      "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSnhDudr5rdFjsgxAVt-5c-1XyVD5CPsZqfwZ6ikWrhGvcRHZQQcGyQs9kTuf8",
+      "image_source": "연합뉴스",
+      "first_seen": "2026-12-18T12:25:49+09:00"
+    },
+    {
+      "rank": 9,
+      "title": "분리 수거",
+      "keyword": "분리 수거",
+      "summary": "월 4만 원을 내고 분리수거를 대신 맡기는 서비스가 MZ세대 사이에서 퍼지고 있다는 소식입니다.",
+      "source": "구글 트렌드",
+      "sources": [
+        "구글 트렌드",
+        "뉴스 3건"
+      ],
+      "url": "https://www.google.com/search?q=%EB%B6%84%EB%A6%AC%20%EC%88%98%EA%B1%B0&hl=ko",
+      "badge": "",
+      "change": null,
+      "delta": 0,
+      "prev_rank": null,
+      "traffic": "5000+",
+      "traffic_label": "5,000+",
+      "category": "생활",
+      "news_count": 3,
+      "news": [
+        {
+          "title": "\"월 4만원 내고 분리수거 안 해요\"…MZ들 지갑 여는 이유",
+          "source": "한국경제",
+          "url": "https://www.hankyung.com/article/2026121771891",
+          "published_at": null
+        },
+        {
+          "title": "쓰레기 대신 버려주는 어플…'편리미엄' 확산",
+          "source": "SBS 뉴스",
+          "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008898689",
+          "published_at": null
+        },
+        {
+          "title": "“돈 내고 시간 산다”…쓰레기 배출 돈 주고 맡기는 1인 가구",
+          "source": "AI경기방송",
+          "url": "https://www.kfm.co.kr/news/2026121874818",
+          "published_at": null
+        }
+      ],
+      "links": {
+        "google": "https://www.google.com/search?q=%EB%B6%84%EB%A6%AC%20%EC%88%98%EA%B1%B0&hl=ko",
+        "naver": "https://search.naver.com/search.naver?query=%EB%B6%84%EB%A6%AC%20%EC%88%98%EA%B1%B0",
+        "news": "https://news.google.com/search?q=%EB%B6%84%EB%A6%AC%20%EC%88%98%EA%B1%B0&hl=ko&gl=KR&ceid=KR:ko",
+        "x": "https://x.com/search?q=%EB%B6%84%EB%A6%AC%20%EC%88%98%EA%B1%B0&src=typed_query&f=live"
+      },
+      "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTOHPOhFONeBn8MFEw09xkR_Nw6-AdzchSiMQw_JdISN8bxLbEzPIvGV7aSm1M",
+      "image_source": "한국경제",
+      "first_seen": "2026-12-18T12:25:49+09:00"
+    },
+    {
+      "rank": 10,
+      "title": "감사",
+      "keyword": "감사",
+      "summary": "지방의회 행정사무감사 우수의원 선정 소식 등 감사 관련 기사가 이어지고 있습니다.",
+      "source": "구글 트렌드",
+      "sources": [
+        "구글 트렌드",
+        "뉴스 3건"
+      ],
+      "url": "https://www.google.com/search?q=%EA%B0%90%EC%82%AC&hl=ko",
+      "badge": "",
+      "change": null,
+      "delta": 0,
+      "prev_rank": null,
+      "traffic": "200+",
+      "traffic_label": "200+",
+      "category": "사회",
+      "news_count": 3,
+      "news": [
+        {
+          "title": "파주, 이종춘 경기도의원, 행정사무감사 우수의원 선정",
+          "source": "국제뉴스",
+          "url": "https://www.gukjenews.com/news/articleView.html?idxno=3786084",
+          "published_at": null
+        },
+        {
+          "title": "장한별 경기도의원, 도청 3개 노조 선정 우수 도의원 영예…‘무리한 자료 요구 관행 타파’",
+          "source": "경기일보",
+          "url": "https://www.kyeonggi.com/article/20261215580561",
+          "published_at": null
+        },
+        {
+          "title": "경기도의회 김한슬 의원, 경기도의회 기획재정위원회 행정사무감사 우수위원 선정",
+          "source": "누리일보",
+          "url": "https://www.nuriilbo.com/news/article.html?no=963663",
+          "published_at": null
+        }
+      ],
+      "links": {
+        "google": "https://www.google.com/search?q=%EA%B0%90%EC%82%AC&hl=ko",
+        "naver": "https://search.naver.com/search.naver?query=%EA%B0%90%EC%82%AC",
+        "news": "https://news.google.com/search?q=%EA%B0%90%EC%82%AC&hl=ko&gl=KR&ceid=KR:ko",
+        "x": "https://x.com/search?q=%EA%B0%90%EC%82%AC&src=typed_query&f=live"
+      },
+      "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTCcfs7x6ZwPuWYs3TV2pSOvPhbuoPBF9f9ytL9iUpI3wH7bWhuFoNdcjBnjE4",
+      "image_source": "국제뉴스",
+      "first_seen": "2026-12-18T12:25:49+09:00"
+    }
+  ]
+}

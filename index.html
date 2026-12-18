@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BEEF96 · 앱 모음</title>
-<meta name="description" content="몽글 야근 지키미와 직장인 계산소를 한 곳에서 여는 페이지입니다.">
+<meta name="description" content="몽글 야근 지키미, 직장인 계산소, 실시간 검색어를 한 곳에서 여는 페이지입니다.">
 <meta name="theme-color" content="#0f172a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="BEEF96 · 앱 모음">
-<meta property="og:description" content="몽글 야근 지키미와 직장인 계산소를 한 곳에서 여는 페이지입니다.">
+<meta property="og:description" content="몽글 야근 지키미, 직장인 계산소, 실시간 검색어를 한 곳에서 여는 페이지입니다.">
 <meta property="og:url" content="https://beef96.github.io/">
 <link rel="icon" href="/mongle-overtime/icon-192-v2.png" type="image/png">
 <style>
   :root{
     --ink:#0f172a; --muted:#64748b; --line:#e6eaf0; --bg:#f6f8fb; --card:#fff;
-    --teal:#176b63; --indigo:#4f46e5;
+    --teal:#176b63; --indigo:#4f46e5; --flame:#ff4d2e;
   }
   *{box-sizing:border-box}
   body{
@@ -37,6 +37,7 @@
   .mark svg{width:24px; height:24px}
   .mark.teal{background:var(--teal)}
   .mark.indigo{background:var(--indigo)}
+  .mark.flame{background:var(--flame)}
   .app h2{margin:0 0 4px; font-size:16px; font-weight:750; letter-spacing:-.3px}
   .app p{margin:0; font-size:13px; color:var(--muted); line-height:1.55}
   .arrow{margin-left:auto; color:#9aa7b8; flex:0 0 auto}
@@ -51,8 +52,8 @@
 <body>
 <main class="wrap">
   <p class="eyebrow">BEEF96</p>
-  <h1>직장인을 위한 앱 두 개</h1>
-  <p class="lede">야근 수당 기록과 급여 계산기. 둘 다 설치 없이 브라우저에서 바로 열립니다.</p>
+  <h1>직장인을 위한 앱 세 개</h1>
+  <p class="lede">야근 수당 기록, 급여 계산기, 그리고 눈치 없이 켜 둔 실시간 검색어. 셋 다 설치 없이 브라우저에서 바로 열립니다.</p>
 
   <div class="apps">
     <a class="app" href="/mongle-overtime/">
@@ -76,9 +77,20 @@
       </span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
+
+    <a class="app" href="/trends/">
+      <span class="mark flame">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4-3 5.5-3 9a3 3 0 0 0 6 0c0-1-.4-2-1-2.7 2.4.8 4 3 4 5.7a6 6 0 1 1-12 0c0-4.5 4-6 6-12Z"/></svg>
+      </span>
+      <span>
+        <h2>실시간 검색어</h2>
+        <p>지금 국내에서 검색이 몰리는 키워드 TOP 10과 순위 변동·이유를 30분마다 갱신합니다.</p>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
   </div>
 
-  <footer>몽글 야근 지키미 · 직장인 계산소<br>계산 결과는 참고용이며 법적 효력이 없습니다.</footer>
+  <footer>몽글 야근 지키미 · 직장인 계산소 · 실시간 검색어<br>계산 결과는 참고용이며 법적 효력이 없습니다.</footer>
 </main>
 </body>
 </html>

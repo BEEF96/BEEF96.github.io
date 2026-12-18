@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실시간 검색어 — 사라진 실검, 눈치 없이 다시 켭니다 | BEEF TRENDS</title>
+<meta name="description" content="지금 사람들이 가장 많이 검색하는 키워드 TOP 10. 구글 트렌드 국내 급상승 검색어를 30분마다 자동으로 모아 순위 변동과 이유를 한눈에 보여줍니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://beef96.github.io/trends/">
+<meta name="theme-color" content="#ff4d2e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="실시간 검색어">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="실시간 검색어 — 사라진 실검, 눈치 없이 다시 켭니다">
+<meta property="og:description" content="지금 사람들이 가장 많이 검색하는 키워드 TOP 10. 구글 트렌드 국내 급상승 검색어를 30분마다 자동으로 모아 순위 변동과 이유를 한눈에 보여줍니다.">
+<meta property="og:url" content="https://beef96.github.io/trends/">
+<meta property="og:image" content="https://beef96.github.io/trends/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="실시간 검색어 — 사라진 실검, 눈치 없이 다시 켭니다">
+<meta name="twitter:description" content="지금 사람들이 가장 많이 검색하는 키워드 TOP 10. 30분마다 자동 갱신.">
+<meta name="twitter:image" content="https://beef96.github.io/trends/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"실시간 검색어","alternateName":"BEEF TRENDS","url":"https://beef96.github.io/trends/","inLanguage":"ko","description":"구글 트렌드 국내 급상승 검색어 TOP 10과 순위 변동·이유를 30분마다 갱신해 보여주는 페이지"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="실시간 검색어 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4-3 5.5-3 9a3 3 0 0 0 6 0c0-1-.4-2-1-2.7 2.4.8 4 3 4 5.7a6 6 0 1 1-12 0c0-4.5 4-6 6-12Z"/></svg>
+      </span>
+      <span>실검</span>
+      <small>BEEF TRENDS</small>
+    </a>
+    <div class="header-status" aria-live="polite">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span id="headerUpdated">불러오는 중…</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero container">
+    <p class="eyebrow" id="dateLabel">오늘의 실시간 검색어</p>
+    <h1>사라진 실검,<br><span class="accent">눈치 없이 다시 켭니다</span></h1>
+    <p class="lead">누가 뭘 검색하는지 남 눈치 볼 필요 없습니다. 구글 트렌드 기준 국내 급상승 검색어 TOP 10을 30분마다 자동으로 모아, 순위 변동과 왜 떴는지까지 담았습니다.</p>
+    <div class="hero-meta">
+      <span class="meta-pill"><span class="live-dot" aria-hidden="true"></span><b id="metaUpdated">—</b> 기준</span>
+      <span class="meta-pill">TOP <b>10</b></span>
+      <span class="meta-pill"><b>30분</b>마다 자동 갱신</span>
+      <span class="meta-pill">로그인·광고 <b>없음</b></span>
+    </div>
+  </section>
+
+  <section class="container spotlight-wrap" aria-label="오늘의 1위 검색어">
+    <div id="spotlightMount">
+      <div class="spotlight no-image" aria-hidden="true">
+        <div class="spotlight-body">
+          <span class="spot-skeleton skeleton" style="width:140px;height:12px"></span>
+          <span class="spot-skeleton skeleton" style="width:220px;height:44px"></span>
+          <span class="spot-skeleton skeleton" style="width:min(100%,420px);height:16px"></span>
+          <span class="spot-skeleton skeleton" style="width:min(100%,320px);height:16px"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container board" aria-label="실시간 검색어 순위">
+    <div class="board-main">
+      <div class="section-head">
+        <h2>지금 뜨는 검색어</h2>
+        <span class="section-note">구글 트렌드 KR · 30분 갱신</span>
+      </div>
+      <div class="rank-card">
+        <ol class="rank-list" id="rankList" aria-live="polite">
+          <li class="rank-item" style="padding:18px"><div class="skeleton" style="height:22px;width:70%"></div></li>
+          <li class="rank-item" style="padding:18px"><div class="skeleton" style="height:22px;width:55%"></div></li>
+          <li class="rank-item" style="padding:18px"><div class="skeleton" style="height:22px;width:62%"></div></li>
+        </ol>
+      </div>
+    </div>
+
+    <aside class="board-side">
+      <div class="side-card">
+        <h3>한눈에 보기</h3>
+        <p>지금 이 순간 국내에서 검색이 몰리는 키워드와 그 이유를 정리했습니다. 키워드를 누르면 요약과 관련 기사가 열립니다.</p>
+        <div class="side-stats">
+          <div class="side-stat"><b id="statCount">10</b><span>실시간 키워드</span></div>
+          <div class="side-stat"><b id="statNews">—</b><span>연결된 기사</span></div>
+        </div>
+      </div>
+
+      <div class="side-card" id="widget">
+        <h3>이 위젯, 다른 사이트에도</h3>
+        <p>아래 두 줄을 붙이면 어디서든 실시간 검색어 TOP 5가 표시됩니다.</p>
+        <pre class="embed-snippet" id="embedSnippet">&lt;beef-trends limit="5"&gt;&lt;/beef-trends&gt;
+&lt;script src="https://beef96.github.io/trends/widget.js" async&gt;&lt;/script&gt;</pre>
+        <button class="copy-btn" type="button" id="copyEmbed">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>스니펫 복사</span>
+        </button>
+      </div>
+    </aside>
+  </section>
+
+  <section class="container method" aria-label="데이터 수집 방법">
+    <div class="section-head">
+      <h2>어떻게 만드는지</h2>
+      <span class="section-note">투명하게</span>
+    </div>
+    <div class="method-grid">
+      <article class="method-card">
+        <span class="num">01</span>
+        <h3>구글 트렌드 KR 급상승</h3>
+        <p>구글 트렌드가 공개하는 한국 급상승 검색어 RSS를 30분마다 읽습니다. 순위는 구글 트렌드가 제공하는 순서를 그대로 씁니다.</p>
+      </article>
+      <article class="method-card">
+        <span class="num">02</span>
+        <h3>구글 뉴스로 이유 붙이기</h3>
+        <p>각 키워드와 제목이 직접 맞는 최신 기사를 구글 뉴스에서 찾아 붙입니다. 기사가 많을수록 요약이 구체적으로 바뀝니다.</p>
+      </article>
+      <article class="method-card">
+        <span class="num">03</span>
+        <h3>숫자는 추정치</h3>
+        <p>검색량 표시(100+, 1,000+ 등)는 구글 트렌드가 공개하는 구간값입니다. 정확한 검색 횟수가 아니라는 점만 기억해 주세요.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="container widget-demo" aria-label="위젯 미리보기">
+    <div class="section-head">
+      <h2>위젯 미리보기</h2>
+      <span class="section-note">그대로 붙여서 쓰는 블록</span>
+    </div>
+    <div class="demo-grid">
+      <div>
+        <beef-trends limit="5" theme="auto"></beef-trends>
+      </div>
+      <div class="demo-note">
+        <p><strong>붙이는 법</strong> — 아무 HTML 위치에 <code>&lt;beef-trends&gt;</code> 태그와 <code>widget.js</code> 스크립트 한 줄을 넣으면 끝입니다. Shadow DOM으로 렌더링해서 사이트의 CSS와 서로 간섭하지 않습니다.</p>
+        <ul class="demo-list">
+          <li><code>limit="5"</code> — 표시할 개수 (1~10, 기본 5)</li>
+          <li><code>theme="auto"</code> — <code>auto</code>·<code>light</code>·<code>dark</code></li>
+          <li><code>summary="true"</code> — 키워드를 눌렀을 때 한 줄 요약 표시</li>
+          <li>iframe이 필요하면 <code>/trends/embed.html?limit=5</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <strong>실시간 검색어 · BEEF TRENDS</strong><br>
+      구글 트렌드와 구글 뉴스의 공개 RSS로 만들어집니다. 갱신은 GitHub Actions가 30분마다 자동으로 돌립니다. 특정 기관·기업과 제휴하거나 후원받지 않습니다.
+    </div>
+    <nav class="footer-links" aria-label="다른 사이트">
+      <a href="https://beef96.github.io/">BEEF96 홈</a>
+      <a href="https://beef96.github.io/worklife-calc/">직장인 계산소</a>
+      <a href="https://beef96.github.io/mongle-overtime/">몽글 야근 지키미</a>
+      <a href="https://github.com/BEEF96/BEEF96.github.io" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+<script src="widget.js" defer></script>
+</body>
+</html>
