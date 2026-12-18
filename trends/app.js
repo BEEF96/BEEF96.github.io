@@ -18,20 +18,34 @@
     return /^https?:\/\//i.test(u) ? u : '#';
   }
 
+  function pad2(n) {
+    var v = parseInt(n, 10);
+    if (isNaN(v)) return '00';
+    return v < 10 ? '0' + v : String(v);
+  }
+
   function relTime(iso) {
     if (!iso) return '';
     var t = Date.parse(iso);
     if (isNaN(t)) return '';
     var diff = Math.max(0, Date.now() - t);
     var min = Math.floor(diff / 60000);
-    if (min < 1) return '방금 전';
-    if (min < 60) return min + '분 전';
+    if (min < 1) return '방금';
+    if (min < 60) return min + '분';
     var hr = Math.floor(min / 60);
-    if (hr < 24) return hr + '시간 전';
+    if (hr < 24) return hr + '시간';
     var day = Math.floor(hr / 24);
-    if (day < 7) return day + '일 전';
+    if (day < 7) return day + '일';
     var d = new Date(t);
     return (d.getMonth() + 1) + '.' + d.getDate();
+  }
+
+  function changeText(item) {
+    if (!item || !item.change) return '';
+    if (item.change === 'new') return 'NEW';
+    if (item.change === 'up') return '▲ ' + Math.abs(item.delta || 0);
+    if (item.change === 'down') return '▼ ' + Math.abs(item.delta || 0);
+    return '—';
   }
 
   function changeBadge(item) {
@@ -42,14 +56,15 @@
     return '<span class="chg same" aria-label="순위 변동 없음">—</span>';
   }
 
-  function iconSvg(name) {
+  function iconSvg(name, size) {
+    var s = size || 13;
     var paths = {
       search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
       news: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V5"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/>',
       arrow: '<path d="M7 17 17 7M7 7h10v10"/>',
       x: '<path d="M4 4l16 16M20 4 4 20"/>'
     };
-    return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (paths[name] || '') + '</svg>';
+    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (paths[name] || '') + '</svg>';
   }
 
   function renderSpotlight(data) {
@@ -59,32 +74,33 @@
     if (!top) { mount.innerHTML = ''; return; }
 
     var hasImage = !!top.image;
-    var tags = '<span class="pill-dark">' + esc(top.category || '화제') + '</span>';
-    (top.sources || []).forEach(function (s) {
-      tags += '<span class="pill-dark">' + esc(s) + '</span>';
-    });
-    if (top.change) {
-      var chTxt = top.change === 'new' ? 'NEW' : (top.change === 'up' ? '▲ ' + Math.abs(top.delta) : (top.change === 'down' ? '▼ ' + Math.abs(top.delta) : '변동 없음'));
-      tags += '<span class="pill-dark">' + esc(chTxt) + '</span>';
-    }
+    var meta = [];
+    if (top.category) meta.push(esc(top.category));
+    if (top.news_count) meta.push('뉴스 ' + top.news_count + '건');
+    var chTxt = changeText(top);
+    if (chTxt) meta.push('<span>' + esc(chTxt) + '</span>');
+    var metaHtml = meta.map(function (m) { return '<span>' + m + '</span>'; }).join('');
 
     mount.innerHTML =
       '<article class="spotlight' + (hasImage ? '' : ' no-image') + '">' +
-        '<div class="spotlight-body">' +
-          '<span class="spot-kicker"><span class="live-dot" aria-hidden="true"></span>TOP 1 · 지금 가장 많이 찾는 검색어</span>' +
+        '<div class="spot-body">' +
+          '<div class="spot-top">' +
+            '<span class="spot-rank">TOP <b>' + pad2(top.rank || 1) + '</b></span>' +
+            '<span class="spot-live"><span class="live-dot" aria-hidden="true"></span>LIVE</span>' +
+          '</div>' +
           '<h2 class="spot-keyword">' + esc(top.keyword) + '</h2>' +
           '<p class="spot-summary">' + esc(top.summary) + '</p>' +
-          '<div class="spot-tags">' + tags + '</div>' +
+          '<div class="spot-meta">' + metaHtml + '</div>' +
           '<div class="spot-actions">' +
-            '<a class="btn-light" href="#item-1" data-open-rank="1">요약·기사 보기</a>' +
-            '<a class="btn-outline-light" href="' + esc(safeUrl(top.links && top.links.google)) + '" target="_blank" rel="noopener">구글에서 검색 ' + iconSvg('arrow') + '</a>' +
-            '<a class="btn-outline-light" href="' + esc(safeUrl(top.links && top.links.naver)) + '" target="_blank" rel="noopener">네이버에서 검색</a>' +
+            '<a class="btn-primary" href="#item-1" data-open-rank="1">이유·기사 보기 ' + iconSvg('arrow', 12) + '</a>' +
+            '<a class="btn-ghost" href="' + esc(safeUrl(top.links && top.links.google)) + '" target="_blank" rel="noopener">구글 검색</a>' +
+            '<a class="btn-ghost" href="' + esc(safeUrl(top.links && top.links.naver)) + '" target="_blank" rel="noopener">네이버</a>' +
           '</div>' +
         '</div>' +
         (hasImage ?
-          '<figure class="spotlight-media">' +
+          '<figure class="spot-media">' +
             '<img src="' + esc(safeUrl(top.image)) + '" alt="" loading="eager" referrerpolicy="no-referrer" onerror="this.parentNode.style.display=\'none\';this.closest(\'.spotlight\').classList.add(\'no-image\')">' +
-            (top.image_source ? '<figcaption>' + esc(top.image_source) + ' 이미지</figcaption>' : '') +
+            (top.image_source ? '<figcaption>' + esc(top.image_source) + '</figcaption>' : '') +
           '</figure>' : '') +
       '</article>';
   }
@@ -107,10 +123,10 @@
   function linksHtml(item) {
     var l = item.links || {};
     return '<div class="detail-links">' +
-      '<a class="qlink primary" href="' + esc(safeUrl(l.google)) + '" target="_blank" rel="noopener">' + iconSvg('search') + ' 구글 검색</a>' +
-      '<a class="qlink" href="' + esc(safeUrl(l.naver)) + '" target="_blank" rel="noopener">' + iconSvg('search') + ' 네이버 검색</a>' +
-      '<a class="qlink" href="' + esc(safeUrl(l.news)) + '" target="_blank" rel="noopener">' + iconSvg('news') + ' 구글 뉴스</a>' +
-      '<a class="qlink" href="' + esc(safeUrl(l.x)) + '" target="_blank" rel="noopener">' + iconSvg('x') + ' X에서 보기</a>' +
+      '<a class="qlink primary" href="' + esc(safeUrl(l.google)) + '" target="_blank" rel="noopener">' + iconSvg('search', 12) + '구글</a>' +
+      '<a class="qlink" href="' + esc(safeUrl(l.naver)) + '" target="_blank" rel="noopener">' + iconSvg('search', 12) + '네이버</a>' +
+      '<a class="qlink" href="' + esc(safeUrl(l.news)) + '" target="_blank" rel="noopener">' + iconSvg('news', 12) + '뉴스</a>' +
+      '<a class="qlink" href="' + esc(safeUrl(l.x)) + '" target="_blank" rel="noopener">' + iconSvg('x', 12) + 'X</a>' +
     '</div>';
   }
 
@@ -125,26 +141,24 @@
     var html = '';
     items.forEach(function (item) {
       var open = state.openRank === item.rank;
-      var sources = (item.sources || []).map(esc).join(' · ');
+      var sources = (item.sources || []).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('<span class="dot">·</span>');
       html +=
-        '<li class="rank-item" data-rank="' + item.rank + '" id="item-' + item.rank + '">' +
+        '<li class="rank-item' + (open ? ' is-open' : '') + '" data-rank="' + item.rank + '" id="item-' + item.rank + '">' +
           '<button class="rank-row" type="button" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="detail-' + item.rank + '" data-rank="' + item.rank + '" id="row-' + item.rank + '">' +
-            '<span class="rank-num">' + item.rank + '</span>' +
+            '<span class="rank-num">' + pad2(item.rank) + '</span>' +
             '<span class="rank-main">' +
               '<span class="rank-title-line">' +
                 '<span class="rank-keyword">' + esc(item.keyword) + '</span>' +
+                '<span class="rank-cat">' + esc(item.category || '화제') + '</span>' +
                 changeBadge(item) +
-                '<span class="chip">' + esc(item.category || '화제') + '</span>' +
               '</span>' +
-              '<span class="rank-sub">' +
-                '<span>' + sources + '</span>' +
-              '</span>' +
+              '<span class="rank-sub">' + sources + '</span>' +
             '</span>' +
-            '<span class="rank-traffic"><small>검색</small> ' + esc(item.traffic_label || item.traffic || '—') + '</span>' +
-            '<span class="chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>' +
+            '<span class="rank-traffic">' + esc(item.traffic_label || item.traffic || '—') + '</span>' +
+            '<span class="chevron" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>' +
           '</button>' +
           '<div class="rank-detail" id="detail-' + item.rank + '"' + (open ? '' : ' hidden') + '>' +
-            '<p class="detail-summary"><strong>왜 뜸</strong>' + esc(item.summary) + '</p>' +
+            '<p class="detail-summary"><strong>WHY</strong>' + esc(item.summary) + '</p>' +
             newsListHtml(item) +
             linksHtml(item) +
           '</div>' +
@@ -157,16 +171,17 @@
     var updated = data.updated_at_kst || '';
     var hhmm = updated ? updated.slice(11, 16) : '';
     var he = document.getElementById('headerUpdated');
-    if (he) he.textContent = hhmm ? hhmm + ' 기준' : '업데이트됨';
+    if (he) he.textContent = hhmm ? hhmm + ' KST' : '업데이트됨';
     var mu = document.getElementById('metaUpdated');
-    if (mu) mu.textContent = updated || '—';
+    if (mu) mu.textContent = hhmm || '—';
     var dl = document.getElementById('dateLabel');
-    if (dl) dl.textContent = (data.date_label || '오늘의 실시간 검색어') + ' · 실시간 검색어';
+    if (dl) dl.textContent = data.date_label || '오늘의 실시간 검색어';
     var sc = document.getElementById('statCount');
     if (sc) sc.textContent = String((data.items || []).length);
     var sn = document.getElementById('statNews');
     if (sn) sn.textContent = String((data.items || []).reduce(function (a, i) { return a + (i.news_count || 0); }, 0));
-    document.title = '실시간 검색어 TOP ' + ((data.items || [])[0] ? (data.items[0].keyword + ' 외') : '10') + ' — 사라진 실검, 눈치 없이 다시 켭니다';
+    var first = (data.items || [])[0];
+    document.title = (first ? first.keyword + ' 외 TOP 10' : 'TOP 10') + ' — 실시간 검색어';
   }
 
   function bindList() {
@@ -185,19 +200,33 @@
     state.openRank = rank;
     var list = document.getElementById('rankList');
     if (!list) return;
+
+    var items = list.querySelectorAll('.rank-item');
+    Array.prototype.forEach.call(items, function (li) {
+      var r = parseInt(li.dataset.rank, 10);
+      li.classList.toggle('is-open', r === rank);
+    });
+
     var rows = list.querySelectorAll('.rank-row');
-    rows.forEach(function (btn) {
+    Array.prototype.forEach.call(rows, function (btn) {
       var r = parseInt(btn.dataset.rank, 10);
       var isOpen = r === rank;
       btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       var detail = document.getElementById('detail-' + r);
       if (detail) detail.hidden = !isOpen;
     });
-    if (rank && scroll) {
-      var li = document.getElementById('item-' + rank);
-      if (li) {
-        var top = li.getBoundingClientRect().top + window.pageYOffset - 72;
-        window.scrollTo({ top: top, behavior: 'smooth' });
+
+    if (scroll) {
+      if (history.replaceState) {
+        var base = location.pathname + location.search;
+        history.replaceState(null, '', rank ? base + '#item-' + rank : base);
+      }
+      if (rank) {
+        var li = document.getElementById('item-' + rank);
+        if (li) {
+          var top = li.getBoundingClientRect().top + window.pageYOffset - 70;
+          window.scrollTo({ top: top, behavior: 'smooth' });
+        }
       }
     }
   }
@@ -218,13 +247,12 @@
       }
     }
 
-    // 상단 1위 요약의 '요약·기사 보기' 링크
+    // 상단 1위 카드의 '이유·기사 보기' 링크
     var openLink = document.querySelector('[data-open-rank="1"]');
     if (openLink) {
       openLink.addEventListener('click', function (e) {
         e.preventDefault();
         setOpen(1, true);
-        if (history.replaceState) history.replaceState(null, '', '#item-1');
       });
     }
   }
@@ -258,10 +286,10 @@
       var done = function () {
         btn.classList.add('copied');
         var label = btn.querySelector('span');
-        if (label) label.textContent = '복사됨!';
+        if (label) label.textContent = '복사됨';
         setTimeout(function () {
           btn.classList.remove('copied');
-          if (label) label.textContent = '스니펫 복사';
+          if (label) label.textContent = '복사';
         }, 1800);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
