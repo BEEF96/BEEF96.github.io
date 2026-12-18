@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-18T12:25:49+09:00",
-  "updated_at_kst": "2026-12-18 12:25",
+  "updated_at": "2026-12-18T12:28:08+09:00",
+  "updated_at_kst": "2026-12-18 12:28",
   "date_label": "2026년 12월 18일 금요일",
   "weekday": "금",
-  "has_previous": false,
+  "has_previous": true,
   "source": "Google Trends KR",
   "source_url": "https://trends.google.com/trending/rss?geo=KR",
   "method": "Google Trends KR 급상승 검색어 RSS + Google News RSS",
@@ -22,10 +22,10 @@
         "뉴스 4건"
       ],
       "url": "https://www.google.com/search?q=%EB%B9%85%ED%85%8C%ED%81%AC&hl=ko",
-      "badge": "",
-      "change": null,
+      "badge": "—",
+      "change": "same",
       "delta": 0,
-      "prev_rank": null,
+      "prev_rank": 1,
       "traffic": "1000+",
       "traffic_label": "1,000+",
       "category": "IT",
@@ -64,7 +64,7 @@
       },
       "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcT9S_WmBhoBj4BibEq114n0j0ROfeWf_9YLMpMNu6-p2bNioAJUKwm5fB2ViLg",
       "image_source": "연합뉴스",
-      "first_seen": "2026-12-18T12:25:49+09:00"
+      "first_seen": "2026-12-18T12:28:08+09:00"
     },
     {
       "rank": 2,
@@ -77,10 +77,10 @@
         "뉴스 3건"
       ],
       "url": "https://www.google.com/search?q=%EC%9E%90%EC%82%B0&hl=ko",
-      "badge": "",
-      "change": null,
+      "badge": "—",
+      "change": "same",
       "delta": 0,
-      "prev_rank": null,
+      "prev_rank": 2,
       "traffic": "200+",
       "traffic_label": "200+",
       "category": "경제",
@@ -113,7 +113,7 @@
       },
       "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRC6nQWpV7-vQsnP1bqFuegEI_qX2FPUAiHwipmsrEvhBMu9NlQH05xMJ10kRU",
       "image_source": "동아일보",
-      "first_seen": "2026-12-18T12:25:49+09:00"
+      "first_seen": "2026-12-18T12:28:08+09:00"
     },
     {
       "rank": 3,
@@ -126,10 +126,10 @@
         "뉴스 4건"
       ],
       "url": "https://www.google.com/search?q=%ED%99%94%EC%88%9C%EA%B5%B0&hl=ko",
-      "badge": "",
-      "change": null,
+      "badge": "—",
+      "change": "same",
       "delta": 0,
-      "prev_rank": null,
+      "prev_rank": 3,
       "traffic": "100+",
       "traffic_label": "100+",
       "category": "지역",
@@ -168,7 +168,7 @@
       },
       "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQpP7F7kScraG6QXOW80QiE7drH2lQjSoq4jOkJ5dQP3GssJkf6DqdS615yhKc",
       "image_source": "연합뉴스",
-      "first_seen": "2026-12-18T12:25:49+09:00"
+      "first_seen": "2026-12-18T12:28:08+09:00"
     },
     {
       "rank": 4,
@@ -181,10 +181,10 @@
         "뉴스 4건"
       ],
       "url": "https://www.google.com/search?q=%EC%9D%B4%EB%8F%99%EC%A7%84&hl=ko",
-      "badge": "",
-      "change": null,
+      "badge": "—",
+      "change": "same",
       "delta": 0,
-      "prev_rank": null,
+      "prev_rank": 4,
       "traffic": "100+",
       "traffic_label": "100+",
       "category": "연예",
@@ -223,7 +223,7 @@
       },
       "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1g-_wM8UyF3qyYz7GMQmz5vu_KXbKfiRZqc3MIXKakbeFHa7oFkbR2NOTvA4",
       "image_source": "에스콰이어 코리아",
-      "first_seen": "2026-12-18T12:25:49+09:00"
+      "first_seen": "2026-12-18T12:28:08+09:00"
     },
     {
       "rank": 5,
@@ -236,10 +236,10 @@
         "뉴스 4건"
       ],
       "url": "https://www.google.com/search?q=%EB%9E%98%EB%AF%B8%EC%95%88%EC%9B%90%EB%B2%A0%EC%9D%BC%EB%A6%AC&hl=ko",
-      "badge": "",
-      "change": null,
+      "badge": "—",
+      "change": "same",
       "delta": 0,
-      "prev_rank": null,
+      "prev_rank": 5,
       "traffic": "200+",
       "traffic_label": "200+",
       "category": "부동산",
@@ -278,7 +278,7 @@
       },
       "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRIG9rDguibT6j-WYjaJ807vnnSlZUuCxIwmGyZ6ckP2HIryVg8pfSbD5DYPtg",
       "image_source": "매일경제",
-      "first_seen": "2026-12-18T12:25:49+09:00"
+      "first_seen": "2026-12-18T12:28:08+09:00"
     },
     {
       "rank": 6,
@@ -291,10 +291,10 @@
         "뉴스 4건"
       ],
       "url": "https://www.google.com/search?q=%EB%B3%91%EB%AC%B4%EC%B2%AD&hl=ko",
-      "badge": "",
-      "change": null,
+      "badge": "—",
+      "change": "same",
       "delta": 0,
-      "prev_rank": null,
+      "prev_rank": 6,
       "traffic": "1000+",
       "traffic_label": "1,000+",
       "category": "사회",
@@ -333,7 +333,7 @@
       },
       "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTz73iMLSBWkmkCJ6Z0mqUskKN-UjUg2Gq1T3DrN0vssjryXVNko1_OjsWHzGM",
       "image_source": "대한민국 정책브리핑",
-      "first_seen": "2026-12-18T12:25:49+09:00"
+      "first_seen": "2026-12-18T12:28:08+09:00"
     },
     {
       "rank": 7,
@@ -346,10 +346,10 @@
         "뉴스 4건"
       ],
       "url": "https://www.google.com/search?q=%EC%98%A4%EB%8A%98%EC%9D%98%EC%9A%B4%EC%84%B8&hl=ko",
-      "badge": "",
-      "change": null,
+      "badge": "—",
+      "change": "same",
       "delta": 0,
-      "prev_rank": null,
+      "prev_rank": 7,
       "traffic": "2000+",
       "traffic_label": "2,000+",
       "category": "생활",
@@ -388,7 +388,7 @@
       },
       "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSEdaDVAygwZ99w7_5gZVCYalQXBa5pdOvHwqs-HpDryUAExt1R0zk-sHWX3LA",
       "image_source": "경인일보",
-      "first_seen": "2026-12-18T12:25:49+09:00"
+      "first_seen": "2026-12-18T12:28:08+09:00"
     },
     {
       "rank": 8,
@@ -401,10 +401,10 @@
         "뉴스 4건"
       ],
       "url": "https://www.google.com/search?q=%EC%B5%B8%EB%B9%84&hl=ko",
-      "badge": "",
-      "change": null,
+      "badge": "—",
+      "change": "same",
       "delta": 0,
-      "prev_rank": null,
+      "prev_rank": 8,
       "traffic": "500+",
       "traffic_label": "500+",
       "category": "스포츠",
@@ -443,7 +443,7 @@
       },
       "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSnhDudr5rdFjsgxAVt-5c-1XyVD5CPsZqfwZ6ikWrhGvcRHZQQcGyQs9kTuf8",
       "image_source": "연합뉴스",
-      "first_seen": "2026-12-18T12:25:49+09:00"
+      "first_seen": "2026-12-18T12:28:08+09:00"
     },
     {
       "rank": 9,
@@ -456,10 +456,10 @@
         "뉴스 3건"
       ],
       "url": "https://www.google.com/search?q=%EB%B6%84%EB%A6%AC%20%EC%88%98%EA%B1%B0&hl=ko",
-      "badge": "",
-      "change": null,
+      "badge": "—",
+      "change": "same",
       "delta": 0,
-      "prev_rank": null,
+      "prev_rank": 9,
       "traffic": "5000+",
       "traffic_label": "5,000+",
       "category": "생활",
@@ -492,7 +492,7 @@
       },
       "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTOHPOhFONeBn8MFEw09xkR_Nw6-AdzchSiMQw_JdISN8bxLbEzPIvGV7aSm1M",
       "image_source": "한국경제",
-      "first_seen": "2026-12-18T12:25:49+09:00"
+      "first_seen": "2026-12-18T12:28:08+09:00"
     },
     {
       "rank": 10,
@@ -505,10 +505,10 @@
         "뉴스 3건"
       ],
       "url": "https://www.google.com/search?q=%EA%B0%90%EC%82%AC&hl=ko",
-      "badge": "",
-      "change": null,
+      "badge": "—",
+      "change": "same",
       "delta": 0,
-      "prev_rank": null,
+      "prev_rank": 10,
       "traffic": "200+",
       "traffic_label": "200+",
       "category": "사회",
@@ -541,7 +541,7 @@
       },
       "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTCcfs7x6ZwPuWYs3TV2pSOvPhbuoPBF9f9ytL9iUpI3wH7bWhuFoNdcjBnjE4",
       "image_source": "국제뉴스",
-      "first_seen": "2026-12-18T12:25:49+09:00"
+      "first_seen": "2026-12-18T12:28:08+09:00"
     }
   ]
 }
