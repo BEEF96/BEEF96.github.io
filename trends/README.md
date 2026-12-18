@@ -11,7 +11,6 @@
 ## 자동 갱신 구조
 
 ```
-.github/workflows/update-trends.yml   # 30분마다 실행 (*/30 * * * *)
 scripts/update_trends.py              # 표준 라이브러리만 사용, pip 설치 없음
   ├─ Google Trends KR RSS  https://trends.google.com/trending/rss?geo=KR
   ├─ Google News RSS 검색  https://news.google.com/rss/search?q=...
@@ -19,13 +18,22 @@ scripts/update_trends.py              # 표준 라이브러리만 사용, pip �
   └─ trends/data/trends.json, trends/data/history.json 갱신 후 커밋·푸시
 ```
 
+### 현재 운영 방식 (30분마다)
+GitHub App 토큰에 `workflows` 스코프가 없어 `.github/workflows/` 파일은 푸시할 수 없습니다.
+그래서 같은 스크립트를 Pickle 예약 작업(`scheduled-actions/📈-실시간-검색어-데이터-갱신`)이
+30분마다 실행해 데이터 파일만 커밋·푸시합니다.
+
+### GitHub Actions로 옮기려면
+1. `trends/update-trends.workflow.yml`을 저장소의 `.github/workflows/update-trends.yml`로 복사해 커밋합니다.
+   (GitHub 웹 UI에서 `Add file → Create new file`로 붙여 넣거나, GitHub App 설치에 `Workflows` 권한을 준 뒤 푸시)
+2. Actions 탭에서 `Update realtime trends` → `Run workflow`로 한 번 돌려 확인합니다.
+3. 확인되면 Pickle 예약 작업 `📈-실시간-검색어-데이터-갱신`을 일시정지합니다.
+
 수동으로 한 번 돌리려면:
 
 ```bash
 python3 scripts/update_trends.py
 ```
-
-GitHub Actions 탭에서 `Update realtime trends` 워크플로우를 `Run workflow`로 바로 실행할 수도 있습니다.
 
 ## 데이터 JSON 구조 (`trends/data/trends.json`)
 
