@@ -53,7 +53,7 @@
     if (item.change === 'new') return '<span class="chg new">NEW</span>';
     if (item.change === 'up') return '<span class="chg up" aria-label="' + Math.abs(item.delta) + '계단 상승">▲ ' + Math.abs(item.delta) + '</span>';
     if (item.change === 'down') return '<span class="chg down" aria-label="' + Math.abs(item.delta) + '계단 하락">▼ ' + Math.abs(item.delta) + '</span>';
-    return '<span class="chg same" aria-label="순위 변동 없음">—</span>';
+    return '<span class="sr-only">순위 변동 없음</span>';
   }
 
   function iconSvg(name, size) {
@@ -141,7 +141,12 @@
     var html = '';
     items.forEach(function (item) {
       var open = state.openRank === item.rank;
-      var sources = (item.sources || []).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('<span class="dot">·</span>');
+      // 모든 행이 구글 트렌드라 행마다 반복하면 소음이 된다. 기사 수만 남긴다.
+      var sources = (item.sources || [])
+        .filter(function (s) { return !/^\s*구글\s*트렌드\s*$/.test(s); })
+        .map(function (s) { return '<span>' + esc(s) + '</span>'; })
+        .join('<span class="dot">·</span>');
+      if (!sources && item.news_count) sources = '<span>뉴스 ' + item.news_count + '건</span>';
       html +=
         '<li class="rank-item' + (open ? ' is-open' : '') + '" data-rank="' + item.rank + '" id="item-' + item.rank + '">' +
           '<button class="rank-row" type="button" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="detail-' + item.rank + '" data-rank="' + item.rank + '" id="row-' + item.rank + '">' +
@@ -150,10 +155,10 @@
               '<span class="rank-title-line">' +
                 '<span class="rank-keyword">' + esc(item.keyword) + '</span>' +
                 '<span class="rank-cat">' + esc(item.category || '화제') + '</span>' +
-                changeBadge(item) +
               '</span>' +
-              '<span class="rank-sub">' + sources + '</span>' +
+              '<span class="rank-sub">' + sources + (item.summary ? '<span class="rank-desc">' + esc(item.summary) + '</span>' : '') + '</span>' +
             '</span>' +
+            '<span class="rank-chg">' + changeBadge(item) + '</span>' +
             '<span class="rank-traffic">' + esc(item.traffic_label || item.traffic || '—') + '</span>' +
             '<span class="chevron" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>' +
           '</button>' +
