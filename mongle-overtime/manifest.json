@@ -1,0 +1,25 @@
+{
+  "name": "몽글 야근 지키미 V5",
+  "short_name": "야근지키미",
+  "description": "내 야근 시간 기록, 가산 수당 자동 계산, 월간 통계까지 한눈에 보는 야근 트래커",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#176b63",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon-192-v2.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512-v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

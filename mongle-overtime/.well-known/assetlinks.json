@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.mongle.overtime",
+    "sha256_cert_fingerprints": ["17:E9:A9:04:8F:35:62:FF:67:E0:E6:86:BB:7A:38:3B:8B:73:1C:00:BF:C4:09:AB:BD:39:51:7E:B6:55:78:0A"]
+  }
+}]

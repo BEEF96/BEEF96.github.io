@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEEF96 · 앱 모음</title>
+<meta name="description" content="몽글 야근 지키미와 직장인 계산소를 한 곳에서 여는 페이지입니다.">
+<meta name="theme-color" content="#0f172a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BEEF96 · 앱 모음">
+<meta property="og:description" content="몽글 야근 지키미와 직장인 계산소를 한 곳에서 여는 페이지입니다.">
+<meta property="og:url" content="https://beef96.github.io/">
+<link rel="icon" href="/mongle-overtime/icon-192-v2.png" type="image/png">
+<style>
+  :root{
+    --ink:#0f172a; --muted:#64748b; --line:#e6eaf0; --bg:#f6f8fb; --card:#fff;
+    --teal:#176b63; --indigo:#4f46e5;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:clamp(40px,9vh,96px) 20px 64px}
+  .eyebrow{font-size:12px; font-weight:700; letter-spacing:.14em; color:var(--teal); margin:0 0 14px}
+  h1{font-size:clamp(26px,5vw,38px); line-height:1.28; letter-spacing:-.9px; margin:0 0 12px; font-weight:800}
+  .lede{margin:0 0 34px; color:var(--muted); font-size:15px; line-height:1.7}
+  .apps{display:grid; gap:14px}
+  a.app{
+    display:flex; align-items:center; gap:16px; text-decoration:none; color:inherit;
+    background:var(--card); border:1px solid var(--line); border-radius:20px; padding:20px 22px;
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  a.app:hover{transform:translateY(-2px); box-shadow:0 12px 32px rgba(15,23,42,.09); border-color:#d5dde8}
+  .mark{width:46px; height:46px; border-radius:14px; display:grid; place-items:center; color:#fff; flex:0 0 auto}
+  .mark svg{width:24px; height:24px}
+  .mark.teal{background:var(--teal)}
+  .mark.indigo{background:var(--indigo)}
+  .app h2{margin:0 0 4px; font-size:16px; font-weight:750; letter-spacing:-.3px}
+  .app p{margin:0; font-size:13px; color:var(--muted); line-height:1.55}
+  .arrow{margin-left:auto; color:#9aa7b8; flex:0 0 auto}
+  footer{margin-top:34px; font-size:12px; color:#94a3b8; line-height:1.7}
+  @media (prefers-color-scheme: dark){
+    :root{--ink:#e8eef6; --muted:#94a3b8; --line:#22303f; --bg:#0d141b; --card:#131c25}
+    a.app:hover{border-color:#2d4054}
+    .arrow{color:#5b6c80}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">BEEF96</p>
+  <h1>직장인을 위한 앱 두 개</h1>
+  <p class="lede">야근 수당 기록과 급여 계산기. 둘 다 설치 없이 브라우저에서 바로 열립니다.</p>
+
+  <div class="apps">
+    <a class="app" href="/mongle-overtime/">
+      <span class="mark teal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 15.5A9 9 0 0 1 8.5 3.4 9 9 0 1 0 20.6 15.5Z"/><path d="M17 3v6M14 6h6"/></svg>
+      </span>
+      <span>
+        <h2>몽글 야근 지키미</h2>
+        <p>야근 시간을 기록하면 가산 수당을 자동으로 계산합니다. 원화·달러 지원.</p>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="app" href="/worklife-calc/">
+      <span class="mark indigo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 4 3 16 4-10 4 10 3-16"/><path d="M3 9h18M3 15h18"/></svg>
+      </span>
+      <span>
+        <h2>직장인 계산소</h2>
+        <p>실수령액·연차수당·퇴직금·실업급여를 2026년 기준으로 계산합니다.</p>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <footer>몽글 야근 지키미 · 직장인 계산소<br>계산 결과는 참고용이며 법적 효력이 없습니다.</footer>
+</main>
+</body>
+</html>
