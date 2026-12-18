@@ -40,6 +40,21 @@
     return (d.getMonth() + 1) + '.' + d.getDate();
   }
 
+  function trafficNum(item) {
+    if (!item) return 0;
+    var raw = String(item.traffic || item.traffic_label || '').replace(/[^0-9.]/g, '');
+    var v = parseFloat(raw);
+    return isNaN(v) ? 0 : v;
+  }
+
+  // 검색량 구간 차이가 한눈에 보이도록 제곱근 스케일로 0~100% 막대 폭을 계산한다.
+  function volumePct(item, max) {
+    var v = trafficNum(item);
+    if (!v || !max) return 0;
+    var ratio = Math.sqrt(v / max);
+    return Math.max(8, Math.min(100, Math.round(ratio * 100)));
+  }
+
   function changeText(item) {
     if (!item || !item.change) return '';
     if (item.change === 'new') return 'NEW';
@@ -76,6 +91,8 @@
     var hasImage = !!top.image;
     var meta = [];
     if (top.category) meta.push(esc(top.category));
+    var vol = top.traffic_label || top.traffic;
+    if (vol) meta.push('검색 ' + esc(vol));
     if (top.news_count) meta.push('뉴스 ' + top.news_count + '건');
     var chTxt = changeText(top);
     if (chTxt) meta.push('<span>' + esc(chTxt) + '</span>');
@@ -139,14 +156,20 @@
       return;
     }
     var html = '';
+    var maxTraffic = items.reduce(function (m, i) { return Math.max(m, trafficNum(i)); }, 0);
+    var peakLabel = items.reduce(function (m, i) { return trafficNum(i) > trafficNum(m) ? i : m; }, items[0]);
+    var peakVol = peakLabel ? (peakLabel.traffic_label || peakLabel.traffic || '') : '';
     items.forEach(function (item) {
       var open = state.openRank === item.rank;
       // 모든 행이 구글 트렌드라 행마다 반복하면 소음이 된다. 기사 수만 남긴다.
       var sources = (item.sources || [])
         .filter(function (s) { return !/^\s*구글\s*트렌드\s*$/.test(s); })
-        .map(function (s) { return '<span>' + esc(s) + '</span>'; })
+        .map(function (s) { return '<span class="rank-news">' + esc(s) + '</span>'; })
         .join('<span class="dot">·</span>');
-      if (!sources && item.news_count) sources = '<span>뉴스 ' + item.news_count + '건</span>';
+      if (!sources && item.news_count) sources = '<span class="rank-news">뉴스 ' + item.news_count + '건</span>';
+      var volLabel = item.traffic_label || item.traffic || '—';
+      var pct = volumePct(item, maxTraffic);
+      var volTitle = '상대 검색량 ' + volLabel + (peakVol ? ' · 최대 ' + peakVol : '');
       html +=
         '<li class="rank-item' + (open ? ' is-open' : '') + '" data-rank="' + item.rank + '" id="item-' + item.rank + '">' +
           '<button class="rank-row" type="button" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="detail-' + item.rank + '" data-rank="' + item.rank + '" id="row-' + item.rank + '">' +
@@ -159,7 +182,10 @@
               '<span class="rank-sub">' + sources + (item.summary ? '<span class="rank-desc">' + esc(item.summary) + '</span>' : '') + '</span>' +
             '</span>' +
             '<span class="rank-chg">' + changeBadge(item) + '</span>' +
-            '<span class="rank-traffic">' + esc(item.traffic_label || item.traffic || '—') + '</span>' +
+            '<span class="rank-vol" title="' + esc(volTitle) + '">' +
+              '<span class="rank-traffic">' + esc(volLabel) + '</span>' +
+              '<span class="vol-track" aria-hidden="true"><span class="vol-fill" style="width:' + pct + '%"></span></span>' +
+            '</span>' +
             '<span class="chevron" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>' +
           '</button>' +
           '<div class="rank-detail" id="detail-' + item.rank + '"' + (open ? '' : ' hidden') + '>' +
@@ -170,6 +196,66 @@
         '</li>';
     });
     list.innerHTML = html;
+  }
+
+  var DIST_TONES = ['#0d0e12', '#4b5260', '#7e8694', '#a9b0bb', '#cdd2da'];
+
+  // 상단 카테고리 분포 미니 인포그래픽 (세그먼트 바 + 범례 + 요약 지표)
+  function renderDistribution(data) {
+    var bar = document.getElementById('distBar');
+    var legend = document.getElementById('distLegend');
+    var meta = document.getElementById('distMeta');
+    var foot = document.getElementById('distFoot');
+    if (!bar || !legend) return;
+    var items = data.items || [];
+    var total = items.length;
+    if (!total) { bar.innerHTML = ''; legend.innerHTML = ''; if (foot) foot.hidden = true; return; }
+
+    var counts = {};
+    items.forEach(function (it) {
+      var c = String(it.category || '화제').trim() || '화제';
+      counts[c] = (counts[c] || 0) + 1;
+    });
+    var groups = Object.keys(counts).map(function (k) { return { name: k, count: counts[k] }; });
+    groups.sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name, 'ko'); });
+
+    var distinct = [];
+    groups.forEach(function (g) { if (distinct.indexOf(g.count) === -1) distinct.push(g.count); });
+    distinct.sort(function (a, b) { return b - a; });
+    function toneFor(count) {
+      var idx = distinct.indexOf(count);
+      return DIST_TONES[Math.min(idx, DIST_TONES.length - 1)];
+    }
+
+    var barHtml = '';
+    var legHtml = '';
+    groups.forEach(function (g) {
+      var pct = Math.round(g.count / total * 100);
+      var tone = toneFor(g.count);
+      var label = g.name + ' ' + g.count + '건 (' + pct + '%)';
+      barHtml += '<span class="dist-seg" style="flex:' + g.count + ' 1 0;--seg:' + tone + '" title="' + esc(label) + '"></span>';
+      legHtml += '<li><span class="dist-swatch" style="background:' + tone + '"></span>' +
+        '<span class="dist-name">' + esc(g.name) + '</span>' +
+        '<span class="dist-count">' + g.count + '건</span>' +
+        '<span class="dist-pct">' + pct + '%</span></li>';
+    });
+    bar.innerHTML = barHtml;
+    legend.innerHTML = legHtml;
+    bar.setAttribute('aria-label', '카테고리 분포 — ' + groups.map(function (g) { return g.name + ' ' + g.count + '건'; }).join(', '));
+    if (meta) meta.textContent = 'TOP ' + total + ' · ' + groups.length + '개 분야';
+
+    if (foot) {
+      var topCount = groups[0].count;
+      var topNames = groups.filter(function (g) { return g.count === topCount; }).map(function (g) { return g.name; });
+      var peak = items.reduce(function (a, b) { return trafficNum(b) > trafficNum(a) ? b : a; }, items[0]);
+      var facts = [];
+      facts.push('<span><em>가장 많은 분야</em><b>' + esc(topNames.join(' · ')) + '</b> ' + topCount + '건</span>');
+      if (peak && trafficNum(peak) > 0) {
+        facts.push('<span><em>최다 검색량</em><b>' + esc(peak.keyword) + '</b> ' + esc(peak.traffic_label || peak.traffic) + '</span>');
+      }
+      foot.innerHTML = facts.join('');
+      foot.hidden = false;
+    }
   }
 
   function renderMeta(data) {
@@ -239,6 +325,7 @@
   function render(data) {
     state.data = data;
     renderMeta(data);
+    renderDistribution(data);
     renderSpotlight(data);
     renderList(data);
     bindList();

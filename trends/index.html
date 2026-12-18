@@ -6,8 +6,8 @@
 <title>실시간 검색어 TOP 10 | BEEF TRENDS</title>
 <meta name="description" content="지금 가장 많이 검색되는 키워드 TOP 10과 그 이유. 구글 트렌드 KR 급상승 검색어를 30분마다 자동으로 모아 순위 변동과 관련 기사를 보여줍니다.">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#08080a">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 <link rel="canonical" href="https://beef96.github.io/trends/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="실시간 검색어">
@@ -39,7 +39,7 @@
           <rect x="3" y="14" width="3" height="7" rx="1" fill="currentColor"/>
           <rect x="8.5" y="9" width="3" height="12" rx="1" fill="currentColor" opacity=".75"/>
           <rect x="14" y="4" width="3" height="17" rx="1" fill="currentColor" opacity=".5"/>
-          <circle cx="20" cy="5.5" r="2" fill="#3ddc97"/>
+          <circle cx="20" cy="5.5" r="2" fill="#10b981"/>
         </svg>
       </span>
       <span class="brand-name">실검</span>
@@ -65,6 +65,18 @@
     </dl>
   </section>
 
+  <section class="container insight" aria-label="카테고리 분포 요약">
+    <div class="insight-card">
+      <div class="insight-head">
+        <h2 class="insight-title">카테고리 분포</h2>
+        <span class="insight-note" id="distMeta">TOP 10</span>
+      </div>
+      <div class="dist-bar" id="distBar" role="img" aria-label="카테고리 분포"></div>
+      <ul class="dist-legend" id="distLegend"></ul>
+      <div class="insight-foot" id="distFoot" hidden></div>
+    </div>
+  </section>
+
   <section class="container spot-wrap" aria-label="오늘의 1위 검색어">
     <div id="spotlightMount">
       <div class="spotlight no-image" aria-hidden="true">
@@ -85,6 +97,7 @@
         <span class="section-note">구글 트렌드 KR · 30분 갱신</span>
       </div>
       <div class="rank-card">
+        <div class="rank-scale" aria-hidden="true"><span>TOP 10 · 키워드</span><span>상대 검색량</span></div>
         <ol class="rank-list" id="rankList" aria-live="polite">
           <li class="rank-item" style="padding:18px"><div class="skeleton" style="height:22px;width:70%"></div></li>
           <li class="rank-item" style="padding:18px"><div class="skeleton" style="height:22px;width:55%"></div></li>
@@ -148,7 +161,7 @@
     </div>
     <div class="demo-grid">
       <div>
-        <beef-trends limit="5" theme="dark"></beef-trends>
+        <beef-trends limit="5" theme="light"></beef-trends>
       </div>
       <div class="demo-note">
         <p><strong>붙이는 법</strong> — 원하는 위치에 <code>&lt;beef-trends&gt;</code> 태그와 <code>widget.js</code> 한 줄을 넣으면 끝입니다. Shadow DOM으로 렌더링해 사이트 CSS와 간섭하지 않습니다.</p>
