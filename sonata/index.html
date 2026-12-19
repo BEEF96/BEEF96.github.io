@@ -178,6 +178,7 @@
       border-radius: 28px;
       padding: 20px 22px 18px;
       isolation: isolate;
+      overflow: hidden;
     }
     .studio-bg {
       position: absolute;
@@ -312,6 +313,17 @@
       position: relative;
       width: 100%;
       max-width: 660px;
+      z-index: 0;
+    }
+    /* #111419 studio pool directly behind the car image so the photo's own
+       #111419 background melts into the stage with no visible edge */
+    .car-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -26% -18%;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(closest-side, #111419 80%, rgba(17, 20, 25, 0) 100%);
     }
     .car-img {
       width: 100%;
@@ -320,6 +332,11 @@
       user-select: none;
       -webkit-user-drag: none;
       pointer-events: none;
+      /* feather the outer perimeter so the image edges vanish into the studio */
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      mask-composite: intersect;
     }
 
     /* hotspots */
@@ -995,7 +1012,7 @@
 
       <div class="stage" id="stage">
         <div class="car-wrap" id="carWrap">
-          <img class="car-img" id="carImg" src="sonata.png" alt="쏘나타 디 엣지 1.6 터보 어비스 블랙 펄" width="760" height="359" />
+          <img class="car-img" id="carImg" src="sonata.webp" alt="쏘나타 디 엣지 1.6 터보 어비스 블랙 펄" width="1024" height="500" />
         </div>
       </div>
 
@@ -1133,11 +1150,11 @@
     };
 
     const HOTSPOTS = [
-      { id: 'engine', itemKey: 'care_engine_oil', label: '엔진오일', x: 32, y: 39, side: 'top' },
-      { id: 'battery', itemKey: 'care_battery', label: '배터리', x: 19, y: 51, side: 'right' },
-      { id: 'coolant', itemKey: 'care_coolant', label: '냉각수', x: 45.5, y: 47.5, side: 'right' },
-      { id: 'brake', itemKey: 'care_brake_pad', label: '브레이크 패드', x: 57.5, y: 69, side: 'left' },
-      { id: 'tire', itemKey: 'care_tire_rotation', label: '타이어', x: 89, y: 65, side: 'left' }
+      { id: 'engine', itemKey: 'care_engine_oil', label: '엔진오일', x: 33.4, y: 37, side: 'top' },
+      { id: 'battery', itemKey: 'care_battery', label: '배터리', x: 21.5, y: 49.4, side: 'right' },
+      { id: 'coolant', itemKey: 'care_coolant', label: '냉각수', x: 46, y: 44.8, side: 'right' },
+      { id: 'brake', itemKey: 'care_brake_pad', label: '브레이크 패드', x: 57, y: 64.2, side: 'left' },
+      { id: 'tire', itemKey: 'care_tire_rotation', label: '타이어', x: 87.2, y: 60.4, side: 'left' }
     ];
 
     function fmt(n) { return Number(n).toLocaleString(); }
@@ -1857,14 +1874,14 @@
 
     /* ---------- 8 official exterior colors ---------- */
     const HYUNDAI_COLORS = [
-      { id: 'abyss-black', name: '어비스 블랙 펄 (A2B)', hex: '#16181C', img: 'sonata.png' },
-      { id: 'serenity-white', name: '세레니티 화이트 펄 (W6H)', hex: '#EDEFF2', img: 'sonata-w6h.png' },
-      { id: 'aero-silver', name: '에어로 실버 매트 (T4M)', hex: '#A9B0B8', img: 'sonata-t4m.png' },
-      { id: 'nocturne-gray', name: '녹턴 그레이 메탈릭 (T2G)', hex: '#4F555E', img: 'sonata-t2g.png' },
-      { id: 'nocturne-matte', name: '녹턴 그레이 매트 (T9M)', hex: '#60656E', img: 'sonata-t9m.png' },
-      { id: 'transmission-blue', name: '트랜스미션 블루 펄 (NY9)', hex: '#284066', img: 'sonata-ny9.png' },
-      { id: 'biophilic-blue', name: '바이오필릭 블루 펄 (XB9)', hex: '#1B4A84', img: 'sonata-xb9.png' },
-      { id: 'ultimate-red', name: '얼티메이트 레드 메탈릭 (R2P)', hex: '#A81C24', img: 'sonata-r2p.png' }
+      { id: 'abyss-black', name: '어비스 블랙 펄 (A2B)', hex: '#16181C', img: 'sonata.webp' },
+      { id: 'serenity-white', name: '세레니티 화이트 펄 (W6H)', hex: '#EDEFF2', img: 'sonata-w6h.webp' },
+      { id: 'aero-silver', name: '에어로 실버 매트 (T4M)', hex: '#A9B0B8', img: 'sonata-t4m.webp' },
+      { id: 'nocturne-gray', name: '녹턴 그레이 메탈릭 (T2G)', hex: '#4F555E', img: 'sonata-t2g.webp' },
+      { id: 'nocturne-matte', name: '녹턴 그레이 매트 (T9M)', hex: '#60656E', img: 'sonata-t9m.webp' },
+      { id: 'transmission-blue', name: '트랜스미션 블루 펄 (NY9)', hex: '#284066', img: 'sonata-ny9.webp' },
+      { id: 'biophilic-blue', name: '바이오필릭 블루 펄 (XB9)', hex: '#1B4A84', img: 'sonata-xb9.webp' },
+      { id: 'ultimate-red', name: '얼티메이트 레드 메탈릭 (R2P)', hex: '#A81C24', img: 'sonata-r2p.webp' }
     ];
 
     function getSavedColor() {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sonata-care-v2';
+const CACHE_NAME = 'sonata-care-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -6,14 +6,14 @@ const ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './og-image.png',
-  './sonata.png',
-  './sonata-w6h.png',
-  './sonata-t4m.png',
-  './sonata-t2g.png',
-  './sonata-t9m.png',
-  './sonata-ny9.png',
-  './sonata-xb9.png',
-  './sonata-r2p.png'
+  './sonata.webp',
+  './sonata-w6h.webp',
+  './sonata-t4m.webp',
+  './sonata-t2g.webp',
+  './sonata-t9m.webp',
+  './sonata-ny9.webp',
+  './sonata-xb9.webp',
+  './sonata-r2p.webp'
 ];
 
 self.addEventListener('install', (e) => {
