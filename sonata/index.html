@@ -250,6 +250,58 @@
     .sum.due { --sum-color: var(--due); }
     .sum.dim { opacity: 0.35; }
 
+    /* hotspot visibility toggle */
+    .studio-head-left { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
+    .hs-toggle {
+      appearance: none;
+      border: 0;
+      height: 26px;
+      padding: 0 10px 0 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 150ms ease, color 150ms ease, transform 120ms ease;
+    }
+    .hs-toggle:hover { background: rgba(255, 255, 255, 0.09); }
+    .hs-toggle:active { transform: scale(.97); }
+    .hs-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .hs-toggle-track {
+      position: relative;
+      width: 24px;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 160ms ease;
+    }
+    .hs-toggle-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--muted);
+      transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+    }
+    .hs-toggle[aria-checked="true"] { color: var(--sub); }
+    .hs-toggle[aria-checked="true"] .hs-toggle-track { background: rgba(61, 220, 151, 0.24); }
+    .hs-toggle[aria-checked="true"] .hs-toggle-thumb {
+      transform: translateX(10px);
+      background: var(--ok);
+      box-shadow: 0 0 7px rgba(61, 220, 151, 0.75);
+    }
+    .studio.hs-off .hotspot { display: none; }
+
     .stage {
       position: relative;
       display: flex;
@@ -268,7 +320,6 @@
       user-select: none;
       -webkit-user-drag: none;
       pointer-events: none;
-      filter: drop-shadow(0 26px 30px rgba(0, 0, 0, 0.5));
     }
 
     /* hotspots */
@@ -932,7 +983,13 @@
       <div class="studio-bg" aria-hidden="true"></div>
 
       <div class="studio-head">
-        <span class="twin-tag"><i></i>DIGITAL TWIN</span>
+        <div class="studio-head-left">
+          <span class="twin-tag"><i></i>DIGITAL TWIN</span>
+          <button class="hs-toggle" id="hotspotToggle" type="button" role="switch" aria-checked="true">
+            <span class="hs-toggle-track" aria-hidden="true"><span class="hs-toggle-thumb"></span></span>
+            <span>부품 포인트</span>
+          </button>
+        </div>
         <div class="summary" id="summary" aria-label="상태 요약"></div>
       </div>
 
@@ -1172,6 +1229,7 @@
 
     let currentFilter = 'all';
     let activeHot = null;
+    let showHotspots = true;
 
     function getTrim() {
       const saved = lsGet('sonata_trim');
@@ -1443,6 +1501,27 @@
       const hot = HOTSPOTS.find(h => h.id === activeHot);
       const key = hot ? hot.itemKey : null;
       document.querySelectorAll('.card').forEach(c => c.classList.toggle('is-linked', !!key && c.dataset.key === key));
+    }
+
+    function applyHotspotVisibility() {
+      const studio = document.getElementById('studio');
+      const btn = document.getElementById('hotspotToggle');
+      studio.classList.toggle('hs-off', !showHotspots);
+      if (btn) btn.setAttribute('aria-checked', String(showHotspots));
+      if (!showHotspots && activeHot) { activeHot = null; applyLinked(); }
+    }
+
+    function initHotspotToggle() {
+      const btn = document.getElementById('hotspotToggle');
+      showHotspots = lsGet('sonata_show_hotspots') !== '0' && lsGet('sonata_show_hotspots') !== 'false';
+      if (btn) {
+        btn.addEventListener('click', () => {
+          showHotspots = !showHotspots;
+          lsSet('sonata_show_hotspots', showHotspots ? '1' : '0');
+          applyHotspotVisibility();
+        });
+      }
+      applyHotspotVisibility();
     }
 
     function updateHotspots(byKey) {
@@ -1833,6 +1912,7 @@
       });
 
       initHotspots();
+      initHotspotToggle();
       paintCar(getSavedColor());
     }
 
