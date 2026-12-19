@@ -1991,6 +1991,14 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
+      // 새 서비스 워커가 이전 캐시를 교체하면 한 번 새로고침해 최신 차량 이미지를 바로 받는다
+      const hadServiceWorker = !!navigator.serviceWorker.controller;
+      let swReloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (swReloaded) return;
+        swReloaded = true;
+        if (hadServiceWorker) location.reload();
+      });
     }
 
     initCarStage();
