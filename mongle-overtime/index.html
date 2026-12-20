@@ -66,7 +66,8 @@
 .leave-note button{flex-shrink:0;min-height:34px;padding:6px 10px;font-size:12px;border-color:var(--leave-line);color:var(--leave-dark);background:#fff}
 #recordPanel.is-leave .formgrid,#recordPanel.is-leave .preview{opacity:.4;pointer-events:none}
 #recordPanel.is-leave .formactions .primary{opacity:.45}
-@media(max-width:760px){.leave-panel{padding:15px 14px;margin-bottom:12px}.leave-body{grid-template-columns:1fr;gap:14px}.leave-head{gap:10px}.leave-stat{padding:10px 10px;border-radius:11px}.leave-stat b{font-size:clamp(17px,5vw,22px);letter-spacing:-.6px}.leave-stat span{font-size:10px}.leave-chip{padding:3px 4px 3px 10px}}
+#recordPanel.is-leave .type{color:var(--leave-dark);background:var(--leave-soft)}
+@media(max-width:760px){.leave-panel{padding:15px 14px;margin-bottom:12px}.leave-body{grid-template-columns:1fr;gap:14px}.leave-head{flex-direction:column;align-items:stretch;gap:10px}.leave-total{flex-direction:row;align-items:center;justify-content:space-between;width:100%;background:#fff;border:1px solid var(--leave-line);border-radius:12px;padding:8px 10px 8px 14px}.leave-total .stepper{border:0;padding:0;background:transparent}.leave-total-label{font-size:12px;font-weight:700;color:var(--leave-ink)}.leave-stat{padding:10px 10px;border-radius:11px}.leave-stat b{font-size:clamp(17px,5vw,22px);letter-spacing:-.6px}.leave-stat span{font-size:10px}.leave-chip{padding:3px 4px 3px 10px}}
 @media(max-width:360px){.leave-stat b{font-size:16px}.stepper input{width:46px}}
 
 </style></head><body><main class="app">
@@ -151,7 +152,7 @@ ko:{
  monthDay:'{n}일', monthMonth:'{n}월',
 leaveEyebrow:'ANNUAL LEAVE',
 leaveTitle:'연차 관리', leaveSub:'연차 사용일을 등록하면 그날의 야근 기록은 자동으로 삭제됩니다.',
-leaveTotalSet:'총 연차', leaveTotalAria:'총 연차 일수', leaveMinusAria:'연차 줄이기', leavePlusAria:'연차 늘리기',
+leaveTotalSet:'총 연차 설정', leaveTotalAria:'총 연차 일수', leaveMinusAria:'연차 줄이기', leavePlusAria:'연차 늘리기',
 leaveStatTotal:'총 연차', leaveStatUsed:'사용 연차', leaveStatRemain:'남은 연차', leaveUnit:'일',
 leaveBarFoot:'{used} / {total}일 사용 · {remain}일 남음',
 leaveDateLabel:'연차 사용일', leaveAdd:'연차 등록', leaveListLabel:'등록된 연차',
@@ -230,7 +231,7 @@ en:{
  monthDay:'{n}', monthMonth:'{n}',
 leaveEyebrow:'ANNUAL LEAVE',
 leaveTitle:'Annual leave', leaveSub:'Adding a leave day removes any overtime entry saved for that date.',
-leaveTotalSet:'Total days', leaveTotalAria:'Total leave days', leaveMinusAria:'Decrease total leave days', leavePlusAria:'Increase total leave days',
+leaveTotalSet:'Set total days', leaveTotalAria:'Total leave days', leaveMinusAria:'Decrease total leave days', leavePlusAria:'Increase total leave days',
 leaveStatTotal:'Total', leaveStatUsed:'Used', leaveStatRemain:'Remaining', leaveUnit:'days',
 leaveBarFoot:'{used} of {total} used · {remain} left',
 leaveDateLabel:'Leave date', leaveAdd:'Add leave', leaveListLabel:'Leave days',
